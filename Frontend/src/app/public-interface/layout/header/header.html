@@ -1,0 +1,41 @@
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container header-container">
+      <a class="navbar-brand" routerLink="/" aria-label="SVVE – Kezdőlap">
+        <app-image-slot class="logo" src="images/logo.png" alt="SVVE" ratio="100 / 91" [showPath]="false" />
+      </a>
+
+      <button class="menu-toggle d-lg-none" type="button" (click)="toggleMenu()"
+              [attr.aria-expanded]="menuOpen()" aria-controls="main-menu" aria-label="Main Menu">
+        <i class="bi" [class.bi-list]="!menuOpen()" [class.bi-x-lg]="menuOpen()"></i>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="main-menu" [class.show]="menuOpen()">
+        <ul class="navbar-nav">
+          @for (item of items; track item.label) {
+            @if (item.children) {
+              <li class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle" type="button" (click)="toggleDropdown(item)"
+                        [attr.aria-expanded]="isDropdownOpen(item)">
+                  {{ item.label }}
+                </button>
+                <ul class="dropdown-menu" [class.show]="isDropdownOpen(item)">
+                  @for (child of item.children; track child.label) {
+                    <li>
+                      <a class="dropdown-item" [routerLink]="child.path" routerLinkActive="active">{{ child.label }}</a>
+                    </li>
+                  }
+                </ul>
+              </li>
+            } @else {
+              <li class="nav-item">
+                <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"
+                   [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+              </li>
+            }
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

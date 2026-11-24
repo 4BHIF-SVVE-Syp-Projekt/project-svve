@@ -1,0 +1,26 @@
+.page {
+  padding-top: 30px;
+  padding-bottom: 60px;
+}
+
+section + section {
+  margin-top: 2.5rem;
+}
+
+h3 {
+  font-size: 21px;
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: .5rem;
+}
+
+figcaption {
+  margin-top: .75rem;
+  font-size: 14px;
+}
+
+a {
+  word-break: break-all;
+}

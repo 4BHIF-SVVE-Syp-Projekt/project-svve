@@ -1,0 +1,63 @@
+:root {
+  --svve-accent: #fb2056;
+  --svve-dark: #222222;
+  --svve-text: #4c5863;
+  --svve-light-bg: #f4f5f9;
+  --svve-footer-bg: #191919;
+  --svve-hero-overlay: rgba(4, 2, 25, 0.55);
+  --bs-body-font-family: 'Noto Sans', sans-serif;
+  --bs-body-color: #000000;
+  --bs-link-color: #21759b;
+  --bs-link-color-rgb: 33, 117, 155;
+}
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 16px;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  color: var(--svve-dark);
+  letter-spacing: 1px;
+}
+
+.lead-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--svve-text);
+}
+
+.lead-bold {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--svve-text);
+}
+
+.container-svve {
+  max-width: 1140px;
+}
+
+.btn-svve {
+  background-color: #818a91;
+  border-color: #818a91;
+  color: #ffffff;
+  &:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: #ffffff;
+  }
+}

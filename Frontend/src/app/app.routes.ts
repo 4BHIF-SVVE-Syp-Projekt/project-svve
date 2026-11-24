@@ -1,0 +1,20 @@
+import { Routes } from '@angular/router';
+import { Home } from './public-interface/pages/home/home';
+import { AboutUs } from './public-interface/pages/about-us/about-us';
+import { ModelPage } from './public-interface/pages/model-page/model-page';
+import { TechnicalDetails } from './public-interface/pages/technical-details/technical-details';
+import { Gallery } from './public-interface/pages/gallery/gallery';
+import { GalleryAlbum } from './public-interface/pages/gallery-album/gallery-album';
+import { NotFound } from './public-interface/pages/not-found/not-found';
+
+const siteTitle = 'SVVE';
+
+export const routes: Routes = [
+  { path: '', component: Home, title: 'SVVE – Soproni Vasútbarátok és Vasútmodellezők Egyesülete' },
+  { path: 'rolunk', component: AboutUs, title: `Rólunk – ${siteTitle}` },
+  { path: 'moduljaink-muszaki-jellemzoi', component: TechnicalDetails, title: `Moduljaink műszaki jellemzői – ${siteTitle}` },
+  { path: 'galeria', component: Gallery, title: `Galéria – ${siteTitle}` },
+  { path: 'galeria/:album', component: GalleryAlbum, title: `Galéria – ${siteTitle}` },
+  { path: ':slug', component: ModelPage },
+  { path: '**', component: NotFound, title: `Nem található – ${siteTitle}` },
+];

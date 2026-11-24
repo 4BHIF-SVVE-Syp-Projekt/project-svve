@@ -1,0 +1,95 @@
+<div class="container container-svve page">
+  <app-page-title text="Moduljaink műszaki jellemzői" />
+
+  <section>
+    <h3>Modulok felépítése</h3>
+    <p>
+      A modulok faszerkezete és a modulvégi síncsatlakozások alapjában véve Baross Gábor Vasútmodellező és Vasútbarát
+      Klub által közzétett “H0 Modulszabványt” követik:
+      <a [href]="standardUrl" target="_blank" rel="noopener">{{ standardUrl }}</a>
+    </p>
+    <p>Az évek folyamán azonban ezeket enyhén adaptáltuk:</p>
+    <ul>
+      <li>A síncsatlakozások pozíció továbbra is megfelelnek a szabványnak (grafikákat lásd lentebb)</li>
+      <li>A modulok fa oldalfalát, így a faanyag csatlakozási felülete alacsonyabbra, 10 cm magasra szabtuk, kikönnyítve így az amúgy is nehéz modulokat.</li>
+      <li>A banándugós (vörös-fekete színű) megoldást meghagytuk a síntáplálásnak és kiegészítettük egy újabb érpárral (lila-kék, Tamiya-csatlakozóban). Utóbbi segítségével le lehet választani az eszközdekóderek és házvilágítások tápfeszültségét a sínáramkörről, mely nem a sínáramkör trafóját, hanem külön trafót fog terhelni. Ez lehet egy 16 Voltos AC tápegység, vagy akár egy másik digitális trafó, esetleg digitális booster.</li>
+      <li>Standard (Megállj/Szabad fogalmú) “ABC” fékmoduljaink mellett használunk ún. “előszakaszos” ABC modulokat, melyeknek jelző előtti sínfeszültségét előre kell vinni a többi modulra, így azokat is banándugós, kellő hosszúra hagyott kábelekkel oldjuk meg.</li>
+      <li>Állomáson belüli modulok között pedig egyedi, több pin-es (4-6-8-…-12) csatlakozókat használunk, melyek sínfeszültséget, ABC-fékjelet, eszközökhöz szükséges feszültséget visznek át.</li>
+      <li>Néhány digitális visszajelentőmodul pedig megkövetel egyedi csatlakozás, ezek hálózati kábelen futnak (Roco R-Bus, Roco CAN-Bus).</li>
+    </ul>
+
+    <div class="row g-4 my-4">
+      <figure class="col-md-6 text-center">
+        <app-image-slot src="images/technical-details/h0-modul-egyvaganyu.jpg" alt="Egyvágányú H0 modul végcsatlakozása" ratio="4 / 3" />
+        <figcaption>Egyvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.</figcaption>
+      </figure>
+      <figure class="col-md-6 text-center">
+        <app-image-slot src="images/technical-details/h0-modul-ketvaganyu.jpg" alt="Kétvágányú H0 modul végcsatlakozása" ratio="4 / 3" />
+        <figcaption>Kétvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.</figcaption>
+      </figure>
+    </div>
+    <p class="small text-muted">
+      Képek forrása: Baross Gábor Vasútmodellező és Vasútbarát Klub /
+      <a [href]="standardUrl" target="_blank" rel="noopener">{{ standardUrl }}</a>
+    </p>
+  </section>
+
+  <section>
+    <h3>Vágányzat</h3>
+    <p>
+      Az évek során több vágányanyagot és váltót kipróbáltunk: Tillig Elite (2,08 mm), Roco (2,1 mm), Piko A (2,5 mm),
+      Peco Code 100 (2,5 mm). Végül ezutóbbi, Peco Code 100 mellett tettük le voksunkat. A 2,5 mm miatt régebbi járművek
+      is tudnak biztonságosan közlekedni, valamint akár egyenes kitérőinél több rádiuszból is válogathat az ember: Minél
+      több a hely vagy minél gyorsabban kell rajta áthaladni, úgy lehet nagyobb ívű kitérőket használni. Peco-nál a
+      legnagyobb az r=1524 mm.
+    </p>
+    <p>
+      A vágányzatot tekintve minden állomásunkra befér legalább egy 2.000 mm hosszú szerelvény (pl. 1 mozdonyból és
+      6 db IC kocsiból álló szerelvény).
+    </p>
+    <p>
+      A váltóknál nem szívpolarizált, legalább r=900 mm (pl. Piko A-sín) váltókat használunk, de újabban már
+      r=1524 mm váltókat is használunk (Peco Code 100 / 2,5 mm sínanyag). Eleinte ugyan használtunk szívpolarizált
+      váltókat, de szigeteltekkel dolgozni és üzemelni könnyebb.
+    </p>
+    <p>
+      Íveknél legalább r=800 mm, amit betartunk (pl. hurokmodulokban), de nyíltvonalon, főleg kétvágányú pályán
+      r=1.000 mm, illetve afelett dolgozunk.
+    </p>
+    <p>
+      Ezen nagy ívű váltók és ívek nem csak a vonatban lévő kocsik kapcsolatát törik meg kevésbé, hanem nagyobb
+      mozdonyok, gőzmozdonyok is biztosabban és szebben futnak rajtuk.
+    </p>
+  </section>
+
+  <section>
+    <h3>Digitális vezérlés</h3>
+    <p>
+      Egyesületünk a kezdettől fogva a digitális vezérlés mellett döntött. Eleinte Roco 10764 központot használtunk
+      Multimaus-okkal, de amint azt a pénzügyi helyzet megengedte, átálltunk Roco Z21 Wifi-s vezérlésre, mely később –
+      a modulokasztal növekvő száma és az emiatt megnövekedett villamos terhelés miatt – Booster-ekkel (erősítőkkel)
+      bővült.
+    </p>
+    <p>Így kiállításainkon okostelefonokkal és tabletekkel vezérelhetjük a vonatokat és a vasúti pályát is.</p>
+  </section>
+
+  <section>
+    <h3>Pályamenti elemek vezérlése</h3>
+    <p>
+      A kitérőket asztal alá szerelt motorokkal mozgatjuk. Ezek első moduljainkon szervómotorok, melyekhez gyári
+      dekódereket használunk. Későbbi moduljainkon azonban motoros állítóművek, melyeket saját fejlesztésű és építésű
+      dekóderek vezérelnek.
+    </p>
+    <p>A jelzőink szintén saját fejlesztésű és építésű dekóderek vezérlik.</p>
+    <p>
+      Ezen két tényező teheti lehetővé, hogy némelyik modulon a dekóderek vezérlőprogramjába a nagyvasúthoz hasonló
+      függések lettek beprogramozva, mely pl. nem engedi a bejárati jelző szabadra állítását, ha egy kijárati jelző
+      szabad jelzést mutat, elkerülvén így a szembemenesztést.
+    </p>
+    <p>
+      Szintén ez teszi lehetővé, hogy a bejárati jelzők a kijárati jelző képének megfelelő előjelzést tudnak adni
+      automatikusan, mivel a digitális vezérlésnek köszönhetően ismerik minden pályamenti elem aktuális állapotát
+      (beállított vágányutat, kijárati jelző jelzésképét).
+    </p>
+  </section>
+</div>

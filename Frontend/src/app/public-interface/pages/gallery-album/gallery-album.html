@@ -1,0 +1,56 @@
+@if (data(); as album) {
+  <div class="container container-svve page">
+    <a class="back-link" routerLink="/galeria"><i class="bi bi-arrow-left me-1"></i>Galéria</a>
+    <app-page-title [text]="album.title" />
+    <p class="text-muted">{{ album.photoCount }} Fénykép</p>
+
+    <div class="row g-2">
+      @for (index of photos(); track index) {
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <button type="button" class="thumb" (click)="showPhoto(index)" [attr.aria-label]="'Fénykép ' + index">
+            <app-image-slot [src]="photoPath(index)" [alt]="album.title + ' – ' + index" ratio="3 / 2"
+                            [fit]="true" [showPath]="false" />
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (pageCount() > 1) {
+      <nav class="mt-4" aria-label="Oldalak">
+        <ul class="pagination justify-content-center flex-wrap">
+          <li class="page-item" [class.disabled]="page() === 1">
+            <button class="page-link" type="button" (click)="goToPage(page() - 1)">&laquo;</button>
+          </li>
+          @for (p of pages(); track p) {
+            <li class="page-item" [class.active]="p === page()">
+              <button class="page-link" type="button" (click)="goToPage(p)">{{ p }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="page() === pageCount()">
+            <button class="page-link" type="button" (click)="goToPage(page() + 1)">&raquo;</button>
+          </li>
+        </ul>
+      </nav>
+    }
+  </div>
+
+  @if (openPhoto(); as index) {
+    <div class="lightbox" role="dialog" aria-modal="true" (click)="closePhoto()">
+      <button type="button" class="lightbox-btn close" aria-label="Bezárás" (click)="closePhoto()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <button type="button" class="lightbox-btn prev" aria-label="Előző" (click)="stepPhoto(-1); $event.stopPropagation()">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <app-image-slot [src]="photoPath(index)" [alt]="album.title + ' – ' + index" ratio="3 / 2" />
+        <p class="text-center text-white mt-2 mb-0">{{ index }} / {{ album.photoCount }}</p>
+      </div>
+      <button type="button" class="lightbox-btn next" aria-label="Következő" (click)="stepPhoto(1); $event.stopPropagation()">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  }
+} @else {
+  <app-not-found />
+}

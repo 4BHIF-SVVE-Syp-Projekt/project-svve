@@ -1,0 +1,93 @@
+.site-header {
+  background: #ffffff;
+  position: relative;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1240px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo {
+  width: 100px;
+}
+
+.navbar-nav .nav-link {
+  color: #000000;
+  font-size: 15px;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 0;
+
+  &:hover,
+  &.active {
+    color: var(--svve-accent);
+  }
+}
+
+.dropdown-toggle::after {
+  border: 0;
+  content: '\F282';
+  font-family: 'bootstrap-icons';
+  font-size: 10px;
+  vertical-align: middle;
+  margin-left: .35rem;
+}
+
+.dropdown-menu {
+  border: 0;
+  border-radius: 0;
+  border-top: 2px solid var(--svve-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  min-width: 260px;
+  margin-top: 0;
+}
+
+.dropdown-item {
+  font-size: 14px;
+  padding: .5rem 1.25rem;
+
+  &.active,
+  &:active {
+    background: var(--svve-light-bg);
+    color: var(--svve-accent);
+  }
+}
+
+.menu-toggle {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+@media (min-width: 992px) {
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+  }
+}
+
+@media (min-width: 992px) and (hover: hover) {
+  .dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    border-top: 1px solid #f1f1f1;
+    margin-top: 10px;
+  }
+
+  .dropdown-menu {
+    box-shadow: none;
+    border-top: 0;
+    padding-left: 1rem;
+  }
+}
