@@ -1,8 +1,8 @@
 @if (data(); as album) {
   <div class="container container-svve page">
-    <a class="back-link" routerLink="/galeria"><i class="bi bi-arrow-left me-1"></i>Galéria</a>
+    <a class="back-link" routerLink="/galeria"><i class="bi bi-arrow-left me-1"></i>{{ lang.pick({ hu: 'Galéria', de: 'Galerie', en: 'Gallery' }) }}</a>
     <app-page-title [text]="album.title" />
-    <p class="text-muted">{{ album.photoCount }} Fénykép</p>
+    <p class="text-muted">{{ album.photoCount }} {{ lang.pick({ hu: 'Fénykép', de: 'Fotos', en: 'Photos' }) }}</p>
 
     <div class="row g-2">
       @for (index of photos(); track index) {

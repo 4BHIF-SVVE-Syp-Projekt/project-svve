@@ -1,95 +1,176 @@
 <div class="container container-svve page">
-  <app-page-title text="Moduljaink műszaki jellemzői" />
+  <app-page-title
+    [text]="lang.pick({
+      hu: 'Moduljaink műszaki jellemzői',
+      de: 'Technische Daten unserer Module',
+      en: 'Technical Details of Our Modules'
+    })"
+  />
 
   <section>
-    <h3>Modulok felépítése</h3>
+    <h3>{{ lang.pick({ hu: 'Modulok felépítése', de: 'Aufbau der Module', en: 'Module Construction' }) }}</h3>
     <p>
-      A modulok faszerkezete és a modulvégi síncsatlakozások alapjában véve Baross Gábor Vasútmodellező és Vasútbarát
-      Klub által közzétett “H0 Modulszabványt” követik:
+      {{
+        lang.pick({
+          hu: 'A modulok faszerkezete és a modulvégi síncsatlakozások alapjában véve Baross Gábor Vasútmodellező és Vasútbarát Klub által közzétett “H0 Modulszabványt” követik:',
+          de: 'Die Holzkonstruktion und die Gleisanschlüsse an den Modulenden folgen im Wesentlichen der vom Baross Gábor Modelleisenbahn- und Eisenbahnfreundeverein veröffentlichten „H0-Modulnorm“:',
+          en: 'The wooden structure and rail connections at the module ends basically follow the "H0 Module Standard" published by the Baross Gábor Model Railway and Railway Friends Club:'
+        })
+      }}
       <a [href]="standardUrl" target="_blank" rel="noopener">{{ standardUrl }}</a>
     </p>
-    <p>Az évek folyamán azonban ezeket enyhén adaptáltuk:</p>
+    <p>
+      {{
+        lang.pick({
+          hu: 'Az évek folyamán azonban ezeket enyhén adaptáltuk:',
+          de: 'Im Laufe der Jahre haben wir diese jedoch leicht angepasst:',
+          en: 'Over the years, however, we have slightly adapted them:'
+        })
+      }}
+    </p>
     <ul>
-      <li>A síncsatlakozások pozíció továbbra is megfelelnek a szabványnak (grafikákat lásd lentebb)</li>
-      <li>A modulok fa oldalfalát, így a faanyag csatlakozási felülete alacsonyabbra, 10 cm magasra szabtuk, kikönnyítve így az amúgy is nehéz modulokat.</li>
-      <li>A banándugós (vörös-fekete színű) megoldást meghagytuk a síntáplálásnak és kiegészítettük egy újabb érpárral (lila-kék, Tamiya-csatlakozóban). Utóbbi segítségével le lehet választani az eszközdekóderek és házvilágítások tápfeszültségét a sínáramkörről, mely nem a sínáramkör trafóját, hanem külön trafót fog terhelni. Ez lehet egy 16 Voltos AC tápegység, vagy akár egy másik digitális trafó, esetleg digitális booster.</li>
-      <li>Standard (Megállj/Szabad fogalmú) “ABC” fékmoduljaink mellett használunk ún. “előszakaszos” ABC modulokat, melyeknek jelző előtti sínfeszültségét előre kell vinni a többi modulra, így azokat is banándugós, kellő hosszúra hagyott kábelekkel oldjuk meg.</li>
-      <li>Állomáson belüli modulok között pedig egyedi, több pin-es (4-6-8-…-12) csatlakozókat használunk, melyek sínfeszültséget, ABC-fékjelet, eszközökhöz szükséges feszültséget visznek át.</li>
-      <li>Néhány digitális visszajelentőmodul pedig megkövetel egyedi csatlakozás, ezek hálózati kábelen futnak (Roco R-Bus, Roco CAN-Bus).</li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'A síncsatlakozások pozíció továbbra is megfelelnek a szabványnak (grafikákat lásd lentebb)',
+            de: 'Die Position der Gleisanschlüsse entspricht weiterhin der Norm (Grafiken siehe unten).',
+            en: 'The rail connection positions still comply with the standard (see graphics below).'
+          })
+        }}
+      </li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'A modulok fa oldalfalát, így a faanyag csatlakozási felülete alacsonyabbra, 10 cm magasra szabtuk, kikönnyítve így az amúgy is nehéz modulokat.',
+            de: 'Die hölzernen Seitenwände der Module wurden auf eine Höhe von 10 cm reduziert, um die ohnehin schweren Module leichter zu machen.',
+            en: 'We reduced the wooden side walls of the modules to 10 cm in height to lighten the otherwise heavy modules.'
+          })
+        }}
+      </li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'A banándugós (vörös-fekete színű) megoldást meghagytuk a síntáplálásnak és kiegészítettük egy újabb érpárral (lila-kék, Tamiya-csatlakozóban). Utóbbi segítségével le lehet választani az eszközdekóderek és házvilágítások tápfeszültségét a sínáramkörről.',
+            de: 'Die Bananenstecker-Lösung (rot-schwarz) haben wir für die Gleisversorgung beibehalten und um ein weiteres Adernpaar (lila-blau, Tamiya-Stecker) für Zubehördecoder und Hausbeleuchtung ergänzt.',
+            en: 'We kept the banana plug (red-black) solution for track power and added another pair (purple-blue, Tamiya connector) to separate accessory decoders and building lighting from the track circuit.'
+          })
+        }}
+      </li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'Standard “ABC” fékmoduljaink mellett használunk ún. “előszakaszos” ABC modulokat is, melyeket szintén banándugós kábelekkel oldunk meg.',
+            de: 'Neben unseren Standard-„ABC“-Bremsmodulen verwenden wir auch sogenannte „Vorabschnitts“-ABC-Module, die ebenfalls mit Bananensteckerkabeln verbunden werden.',
+            en: 'In addition to our standard "ABC" braking modules, we also use "pre-section" ABC modules connected via banana plug cables.'
+          })
+        }}
+      </li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'Állomáson belüli modulok között egyedi, több pin-es (4-6-8-…-12) csatlakozókat használunk.',
+            de: 'Zwischen den Modulen innerhalb eines Bahnhofs verwenden wir individuelle mehrpolige Steckverbinder (4-6-8-…-12).',
+            en: 'Between modules within a station, we use custom multi-pin (4-6-8-…-12) connectors.'
+          })
+        }}
+      </li>
+      <li>
+        {{
+          lang.pick({
+            hu: 'Néhány digitális visszajelentőmodul hálózati kábelen fut (Roco R-Bus, Roco CAN-Bus).',
+            de: 'Einige digitale Rückmeldemodule laufen über Netzwerkkabel (Roco R-Bus, Roco CAN-Bus).',
+            en: 'Some digital feedback modules run over network cables (Roco R-Bus, Roco CAN-Bus).'
+          })
+        }}
+      </li>
     </ul>
 
     <div class="row g-4 my-4">
       <figure class="col-md-6 text-center">
-        <app-image-slot src="images/technical-details/h0-modul-egyvaganyu.jpg" alt="Egyvágányú H0 modul végcsatlakozása" ratio="4 / 3" />
-        <figcaption>Egyvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.</figcaption>
+        <app-image-slot
+          src="images/technical-details/h0-modul-egyvaganyu.jpg"
+          [alt]="lang.pick({ hu: 'Egyvágányú H0 modul végcsatlakozása', de: 'Endanschluss eines eingleisigen H0-Moduls', en: 'Single-track H0 module end connection' })"
+          ratio="4 / 3"
+        />
+        <figcaption>
+          {{
+            lang.pick({
+              hu: 'Egyvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.',
+              de: 'Endanschluss eines eingleisigen H0-Moduls nach der ursprünglichen H0-Norm.',
+              en: 'Single-track H0 module end connection according to the original H0 standard.'
+            })
+          }}
+        </figcaption>
       </figure>
       <figure class="col-md-6 text-center">
-        <app-image-slot src="images/technical-details/h0-modul-ketvaganyu.jpg" alt="Kétvágányú H0 modul végcsatlakozása" ratio="4 / 3" />
-        <figcaption>Kétvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.</figcaption>
+        <app-image-slot
+          src="images/technical-details/h0-modul-ketvaganyu.jpg"
+          [alt]="lang.pick({ hu: 'Kétvágányú H0 modul végcsatlakozása', de: 'Endanschluss eines zweigleisigen H0-Moduls', en: 'Double-track H0 module end connection' })"
+          ratio="4 / 3"
+        />
+        <figcaption>
+          {{
+            lang.pick({
+              hu: 'Kétvágányú H0 modul végcsatlakozása az eredeti H0 szabvány szerint.',
+              de: 'Endanschluss eines zweigleisigen H0-Moduls nach der ursprünglichen H0-Norm.',
+              en: 'Double-track H0 module end connection according to the original H0 standard.'
+            })
+          }}
+        </figcaption>
       </figure>
     </div>
     <p class="small text-muted">
-      Képek forrása: Baross Gábor Vasútmodellező és Vasútbarát Klub /
+      {{ lang.pick({ hu: 'Képek forrása:', de: 'Bildquelle:', en: 'Image source:' }) }}
+      Baross Gábor Vasútmodellező és Vasútbarát Klub /
       <a [href]="standardUrl" target="_blank" rel="noopener">{{ standardUrl }}</a>
     </p>
   </section>
 
   <section>
-    <h3>Vágányzat</h3>
+    <h3>{{ lang.pick({ hu: 'Vágányzat', de: 'Gleissystem', en: 'Trackwork' }) }}</h3>
     <p>
-      Az évek során több vágányanyagot és váltót kipróbáltunk: Tillig Elite (2,08 mm), Roco (2,1 mm), Piko A (2,5 mm),
-      Peco Code 100 (2,5 mm). Végül ezutóbbi, Peco Code 100 mellett tettük le voksunkat. A 2,5 mm miatt régebbi járművek
-      is tudnak biztonságosan közlekedni, valamint akár egyenes kitérőinél több rádiuszból is válogathat az ember: Minél
-      több a hely vagy minél gyorsabban kell rajta áthaladni, úgy lehet nagyobb ívű kitérőket használni. Peco-nál a
-      legnagyobb az r=1524 mm.
+      {{
+        lang.pick({
+          hu: 'Az évek során több vágányanyagot és váltót kipróbáltunk: Tillig Elite (2,08 mm), Roco (2,1 mm), Piko A (2,5 mm), Peco Code 100 (2,5 mm). Végül a Peco Code 100 mellett tettük le voksunkat. A legnagyobb ívű kitérő a Peco-nál r=1524 mm.',
+          de: 'Im Laufe der Jahre haben wir verschiedene Gleissysteme getestet: Tillig Elite (2,08 mm), Roco (2,1 mm), Piko A (2,5 mm), Peco Code 100 (2,5 mm). Schließlich entschieden wir uns für Peco Code 100, mit Weichenradien bis zu r=1524 mm.',
+          en: 'Over the years we tried several track systems: Tillig Elite (2.08 mm), Roco (2.1 mm), Piko A (2.5 mm), Peco Code 100 (2.5 mm). Ultimately we chose Peco Code 100, with turnout radii up to r=1524 mm.'
+        })
+      }}
     </p>
     <p>
-      A vágányzatot tekintve minden állomásunkra befér legalább egy 2.000 mm hosszú szerelvény (pl. 1 mozdonyból és
-      6 db IC kocsiból álló szerelvény).
-    </p>
-    <p>
-      A váltóknál nem szívpolarizált, legalább r=900 mm (pl. Piko A-sín) váltókat használunk, de újabban már
-      r=1524 mm váltókat is használunk (Peco Code 100 / 2,5 mm sínanyag). Eleinte ugyan használtunk szívpolarizált
-      váltókat, de szigeteltekkel dolgozni és üzemelni könnyebb.
-    </p>
-    <p>
-      Íveknél legalább r=800 mm, amit betartunk (pl. hurokmodulokban), de nyíltvonalon, főleg kétvágányú pályán
-      r=1.000 mm, illetve afelett dolgozunk.
-    </p>
-    <p>
-      Ezen nagy ívű váltók és ívek nem csak a vonatban lévő kocsik kapcsolatát törik meg kevésbé, hanem nagyobb
-      mozdonyok, gőzmozdonyok is biztosabban és szebben futnak rajtuk.
+      {{
+        lang.pick({
+          hu: 'Minden állomásunkra befér legalább egy 2.000 mm hosszú szerelvény (pl. 1 mozdony és 6 db IC kocsi). Íveknél legalább r=800 mm-t tartunk be, nyíltvonalon r=1.000 mm felett dolgozunk.',
+          de: 'In jedem unserer Bahnhöfe findet mindestens ein 2.000 mm langer Zug Platz (z. B. 1 Lokomotive und 6 IC-Wagen). Bei Kurven halten wir mindestens r=800 mm ein, auf freier Strecke arbeiten wir mit über r=1.000 mm.',
+          en: 'Every station of ours accommodates at least a 2,000 mm long train (e.g., 1 locomotive and 6 IC coaches). On curves we maintain at least r=800 mm, and on open lines we work above r=1,000 mm.'
+        })
+      }}
     </p>
   </section>
 
   <section>
-    <h3>Digitális vezérlés</h3>
+    <h3>{{ lang.pick({ hu: 'Digitális vezérlés', de: 'Digitale Steuerung', en: 'Digital Control' }) }}</h3>
     <p>
-      Egyesületünk a kezdettől fogva a digitális vezérlés mellett döntött. Eleinte Roco 10764 központot használtunk
-      Multimaus-okkal, de amint azt a pénzügyi helyzet megengedte, átálltunk Roco Z21 Wifi-s vezérlésre, mely később –
-      a modulokasztal növekvő száma és az emiatt megnövekedett villamos terhelés miatt – Booster-ekkel (erősítőkkel)
-      bővült.
+      {{
+        lang.pick({
+          hu: 'Egyesületünk a kezdettől fogva a digitális vezérlés mellett döntött. Roco Z21 Wifi-s vezérlést használunk Booster-ekkel kiegészítve, így kiállításainkon okostelefonokkal és tabletekkel vezérelhetjük a vonatokat és a vasúti pályát is.',
+          de: 'Unser Verein hat sich von Anfang an für die digitale Steuerung entschieden. Wir verwenden Roco Z21 WLAN-Steuerung mit Boostern, sodass wir auf unseren Ausstellungen Züge und Anlage per Smartphone und Tablet steuern können.',
+          en: 'From the very beginning, our association chose digital control. We use Roco Z21 Wi-Fi control with boosters, allowing us to control trains and the layout using smartphones and tablets at exhibitions.'
+        })
+      }}
     </p>
-    <p>Így kiállításainkon okostelefonokkal és tabletekkel vezérelhetjük a vonatokat és a vasúti pályát is.</p>
   </section>
 
   <section>
-    <h3>Pályamenti elemek vezérlése</h3>
+    <h3>{{ lang.pick({ hu: 'Pályamenti elemek vezérlése', de: 'Steuerung der Streckenelemente', en: 'Trackside Element Control' }) }}</h3>
     <p>
-      A kitérőket asztal alá szerelt motorokkal mozgatjuk. Ezek első moduljainkon szervómotorok, melyekhez gyári
-      dekódereket használunk. Későbbi moduljainkon azonban motoros állítóművek, melyeket saját fejlesztésű és építésű
-      dekóderek vezérelnek.
-    </p>
-    <p>A jelzőink szintén saját fejlesztésű és építésű dekóderek vezérlik.</p>
-    <p>
-      Ezen két tényező teheti lehetővé, hogy némelyik modulon a dekóderek vezérlőprogramjába a nagyvasúthoz hasonló
-      függések lettek beprogramozva, mely pl. nem engedi a bejárati jelző szabadra állítását, ha egy kijárati jelző
-      szabad jelzést mutat, elkerülvén így a szembemenesztést.
-    </p>
-    <p>
-      Szintén ez teszi lehetővé, hogy a bejárati jelzők a kijárati jelző képének megfelelő előjelzést tudnak adni
-      automatikusan, mivel a digitális vezérlésnek köszönhetően ismerik minden pályamenti elem aktuális állapotát
-      (beállított vágányutat, kijárati jelző jelzésképét).
+      {{
+        lang.pick({
+          hu: 'A kitérőket asztal alá szerelt szervó- és motoros állítóművekkel mozgatjuk, jelzőinket pedig saját fejlesztésű és építésű dekóderek vezérlik, a nagyvasúthoz hasonló függésekkel és automatikus előjelzéssel.',
+          de: 'Die Weichen werden mit unter der Anlage montierten Servo- und Motorantrieben bewegt, und unsere Signale werden von selbst entwickelten Decodern mit vorbildgerechten Abhängigkeiten und automatischer Vorsignalisierung gesteuert.',
+          en: 'Turnouts are operated by under-table servo and motor drives, and our signals are controlled by custom-built decoders featuring prototypical interlocking dependencies and automatic distant signaling.'
+        })
+      }}
     </p>
   </section>
 </div>

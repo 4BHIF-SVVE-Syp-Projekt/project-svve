@@ -1,72 +1,113 @@
 <div class="container container-svve page">
-  <app-page-title text="Rólunk" />
+  <app-page-title [text]="lang.pick({ hu: 'Rólunk', de: 'Über uns', en: 'About Us' })" />
 
   <div class="row align-items-center g-4 mb-4">
     <div class="col-md-6">
       <p class="lead-bold text-center mb-0">
-        A Soproni Vasútbarátok és Vasútmodellezők Egyesülete “nem mai gyerek”. Néhány “mozdonyfüsstől megcsapott”
-        eltévelyedett, megbabonázott ember úgy gondolta, szervezeti fomát ad elképzeléseinek, így született meg
-        egyesületünk hivatalosan 2004-ben.
+        {{
+          lang.pick({
+            hu: 'A Soproni Vasútbarátok és Vasútmodellezők Egyesülete “nem mai gyerek”. Néhány “mozdonyfüsstől megcsapott” eltévelyedett, megbabonázott ember úgy gondolta, szervezeti fomát ad elképzeléseinek, így született meg egyesületünk hivatalosan 2004-ben.',
+            de: 'Der Verein der Eisenbahnfreunde und Modelleisenbahner Sopron ist „kein Kind von heute“. Einige vom „Lokomotivrauch verzauberte“ Enthusiasten beschlossen, ihren Ideen eine organisierte Form zu geben – so wurde unser Verein im Jahr 2004 offiziell gegründet.',
+            en: 'The Sopron Railway Friends and Modelers Association is not new to the scene. A few enthusiasts captivated by "locomotive smoke" decided to give their ideas an organizational form, and thus our association was officially born in 2004.'
+          })
+        }}
       </p>
     </div>
     <div class="col-md-6 d-flex justify-content-center">
       <app-image-slot class="about-image" src="images/about-us/club-layout.jpg"
-                      alt="Fordítókorong és fűtőház az egyesület terepasztalán" ratio="3 / 4" />
+                      [alt]="lang.pick({
+                        hu: 'Fordítókorong és fűtőház az egyesület terepasztalán',
+                        de: 'Drehscheibe und Lokschuppen auf der Vereinsanlage',
+                        en: 'Turntable and roundhouse on the club layout'
+                      })" ratio="3 / 4" />
     </div>
   </div>
 
   <div class="text-center body-text">
     <p>
-      Elsőször a vasútmodellezést céloztuk meg, mint sokak által érdelődve figyelt mini világot. Ez a téma sokakat
-      foglalkoztat, mióta csak vasút van a világon. Legyen az pálya melletti műtárgy, tudományos szimulációra kitalált
-      modell, vagy egyszerűen csak játék. A vasútmodellezés és példaképe a nagyvasút sosem veszít népszerűségéből.
-      Gyerekek az apákkal keresik, kutatják, próbálják a kicsinyített világ kialakítását, felépítését lakásban,
-      szobában, műhelyben, padlástérben. Egyesületünk ezen úton haladva építette, építi, fejleszti a modul rendszerben
-      kialakított bemutató asztalait.
+      {{
+        lang.pick({
+          hu: 'Elsőször a vasútmodellezést céloztuk meg, mint sokak által érdelődve figyelt mini világot. Ez a téma sokakat foglalkoztat, mióta csak vasút van a világon. Legyen az pálya melletti műtárgy, tudományos szimulációra kitalált modell, vagy egyszerűen csak játék. A vasútmodellezés és példaképe a nagyvasút sosem veszít népszerűségéből. Gyerekek az apákkal keresik, kutatják, próbálják a kicsinyített világ kialakítását, felépítését lakásban, szobában, műhelyben, padlástérben. Egyesületünk ezen úton haladva építette, építi, fejleszti a modul rendszerben kialakított bemutató asztalait.',
+          de: 'Zunächst konzentrierten wir uns auf den Modelleisenbahnbau als eine Miniwelt, die viele Menschen fasziniert. Dieses Thema begeistert die Menschen, seit es Eisenbahnen gibt – sei es als Kunstbauwerk neben dem Gleis, als Modell für wissenschaftliche Simulationen oder einfach als Spiel. Der Modelleisenbahnbau und sein großes Vorbild verlieren nie an Beliebtheit. Kinder und Väter bauen gemeinsam ihre kleine Welt in Wohnungen, Werkstätten und auf Dachböden auf. Auf diesem Weg entwickelt und erweitert unser Verein seine modularen Schauanlagen.',
+          en: 'At first, we focused on model railroading as a miniature world watched with interest by many. This topic has fascinated people ever since railways existed—whether as trackside structures, models for scientific simulation, or simply a toy. Model railroading and its full-scale counterpart never lose popularity. Children and fathers explore and build their miniature world in apartments, rooms, workshops, and attics. Following this path, our association builds and develops its modular exhibition layouts.'
+        })
+      }}
     </p>
     <p>
-      Folyamatosan tapasztaljuk azt is, hogy nagyon sok embert érdekel a modellezés mellett a “nagyvasút” története
-      is. Ennélfogva nagyon fontos célkitűzésünk a témához kapcsolódó relikviák, dokumentumok, tárgyak összegyűjtése,
-      illetve felújítása. Az így megszépült, új köntöst kapott kincseket, értékeket állandó és ideiglenes kiállításokon
-      tárjuk az érdeklődő nagyközönség elé. Örömmel mondhatjuk, munkánk nyomán folyamatosan bővülő gazdag
-      gyűjteményünk jónéhány eleme egyedülálló és páratlan hazánkban. Több kiállításon vehettünk már részt vendégként
-      és társszervezőként is, ahol a már rendbe hozott darabokat bemutathattuk a látogatók legnagyobb örömére.
-      Természetesen a folyamat nem áll meg, mindig keressük, kutatjuk az újabb tárgyakat, dokumentumokat. Fontos
-      lépcsőfok volt számunkra, mikor a GYSEV Zrt. támogatásával olyan klubépülethez jutottunk, amely állandó otthont
-      ad tevékenységünknek, egyben kiállítási térként is szolgál. Soproni egyesületként, a vasút történetét bemutató
-      kiállítási anyagunk a GYSEV Zrt. múltjára, mindennapjaira épül mind képanyagban, mind kiállítási tárgyak
-      tekintetében.
+      {{
+        lang.pick({
+          hu: 'Folyamatosan tapasztaljuk azt is, hogy nagyon sok embert érdekel a modellezés mellett a “nagyvasút” története is. Ennélfogva nagyon fontos célkitűzésünk a témához kapcsolódó relikviák, dokumentumok, tárgyak összegyűjtése, illetve felújítása. Az így megszépült, új köntöst kapott kincseket, értékeket állandó és ideiglenes kiállításokon tárjuk az érdeklődő nagyközönség elé. Örömmel mondhatjuk, munkánk nyomán folyamatosan bővülő gazdag gyűjteményünk jónéhány eleme egyedülálló és páratlan hazánkban. Fontos lépcsőfok volt számunkra, mikor a GYSEV Zrt. támogatásával olyan klubépülethez jutottunk, amely állandó otthont ad tevékenységünknek, egyben kiállítási térként is szolgál.',
+          de: 'Wir erleben auch immer wieder, dass sich viele Menschen neben dem Modellbau für die Geschichte der „großen Eisenbahn“ interessieren. Daher ist es ein wichtiges Ziel unseres Vereins, Relikte, Dokumente und Gegenstände rund um das Thema zu sammeln und zu restaurieren. Diese Schätze präsentieren wir in Dauer- und Sonderausstellungen. Ein wichtiger Meilenstein war, als wir mit Unterstützung der GYSEV Zrt. ein Vereinsgebäude erhielten, das sowohl als ständiges Zuhause als auch als Ausstellungsraum dient.',
+          en: 'We also constantly see that many people are interested in the history of the "full-scale railway" alongside modeling. Therefore, collecting and restoring relics, documents, and artifacts is a key goal for us. We present these restored treasures at permanent and temporary exhibitions. A major milestone was receiving a club building with the support of GYSEV Zrt., which serves as both our permanent home and an exhibition space.'
+        })
+      }}
     </p>
     <p>
-      Tevékenységünk és érdeklődésünk rendkívül sokrétű, legyen szó egy mozdony, vagy akár egy vasúti kocsi
-      történetéről, eredetéről, fontosnak tartjuk, és ugyanígy a régi, értékes használati tárgyak mellett, megőrizzük
-      az útókornak akár, egy-egy kéregjegy becses darabját. Modellezésben is “mindenevők” vagyunk, éppúgy fogékonyak
-      vagyunk a korábbi évek technikáira is, mint a jelenlegi digitális kor vívmányaira. Folyamatosan fejlesztjük
-      magunkat, ötletelünk, tanuljuk az újdonságokat is, ötvözzük a technikákat, a minél jobb eredmény elérése
-      érdekében.
+      {{
+        lang.pick({
+          hu: 'Büszkén mondhatjuk, tagjaink és támogatóink köre folyamatosan bővül, tevékenységünk “fertőző”. Igaz az a “legenda” hogy ez az a hobby, amely 3 – 99 éves korig és még azon is túl, mindenkit rabul ejt. Hála tagjaink áldozatos, vasutat szerető és tisztelő munkájának, egyesületünk folyamatosan fejlődik.',
+          de: 'Wir können stolz sagen, dass die Zahl unserer Mitglieder und Unterstützer stetig wächst. Die „Legende“ stimmt: Dies ist ein Hobby, das jeden von 3 bis 99 Jahren und darüber hinaus begeistert. Dank der engagierten Arbeit unserer Mitglieder entwickelt sich unser Verein kontinuierlich weiter.',
+          en: 'We are proud to say that our membership and supporters are continuously growing. The "legend" is true: this is a hobby that captivates everyone from ages 3 to 99 and beyond. Thanks to the dedicated work of our members, our association continues to grow.'
+        })
+      }}
     </p>
     <p>
-      Büszkén mondhatjuk, tagjaink és támogatóink köre folyamatosan bővül, tevékenységünk “fertőző”. Igaz az a
-      “legenda” hogy ez az a hobby, amely 3 – 99 éves korig és még azon is túl, mindenkit rabul ejt. Hála tagjaink
-      áldozatos, vasutat szerető és tisztelő munkájának, egyesületünk folyamatosan fejlődik. Egyre többen
-      érdeklődnek iránta, egyre több helyre hívnak meg bennünket.
+      @if (lang.lang() === 'hu') {
+        Minden érdeklődőt szeretettel várunk! Gyere és csodáld meg egyesületünk miniatűr világát, élettel teli,
+        színpompás asztalainkat, ismerd meg nálunk képekben és relikviákban a vasút igazi történetét! Klubunk a GYSEV
+        Zrt. üzemi területén található, ezért a látogatáshoz elérhetőségeinken feltétlenül
+        <strong>előzetes bejelentkezés szükséges</strong>.
+      } @else if (lang.lang() === 'de') {
+        Wir heißen alle Interessierten herzlich willkommen! Kommen Sie und bewundern Sie unsere Miniaturwelt und
+        unsere farbenfrohen Anlagen! Da sich unser Club auf dem Betriebsgelände der GYSEV Zrt. befindet, ist für einen
+        Besuch unbedingt eine <strong>vorherige Anmeldung erforderlich</strong>.
+      } @else {
+        We warmly welcome everyone interested! Come and admire our association's miniature world and colorful layouts!
+        Since our club is located on the operational premises of GYSEV Zrt., <strong>prior registration is required</strong>
+        before visiting.
+      }
     </p>
-    <p>
-      Minden érdeklődőt szeretettel várunk! Gyere és csodáld meg egyesületünk miniatűr világát, élettel teli,
-      színpompás asztalainkat, ismerd meg nálunk képekben és relikviákban a vasút igazi történetét! Klubunk a GYSEV
-      Zrt. üzemi területén található, ezért a látogatáshoz elérhetőségeinken feltétlenül
-      <strong>előzetes bejelentkezés szükséges</strong>.
+    <p class="fst-italic">
+      {{
+        lang.pick({
+          hu: 'A Soproni Vasútbarátok és Vasútmodellezők Egyesülete minden új és régi barátot szeretettel vár!',
+          de: 'Der Verein der Eisenbahnfreunde und Modelleisenbahner Sopron heißt alle neuen und alten Freunde herzlich willkommen!',
+          en: 'The Sopron Railway Friends and Modelers Association warmly welcomes all new and old friends!'
+        })
+      }}
     </p>
-    <p class="fst-italic">A Soproni Vasútbarátok és Vasútmodellezők Egyesülete minden új és régi barátot szeretettel vár!</p>
   </div>
 
   <section class="statutes">
-    <h2 class="statutes-title">Alapszabályunk és egyesületi házunk</h2>
+    <h2 class="statutes-title">
+      {{
+        lang.pick({
+          hu: 'Alapszabályunk és egyesületi házunk',
+          de: 'Unsere Satzung und unser Vereinshaus',
+          en: 'Our Statutes and Clubhouse'
+        })
+      }}
+    </h2>
     <div class="row g-4">
       <div class="col-md-6">
-        <p>Egyesületünk aktuális alapszabályát 2019.05.04-én fogadtuk el, mely letöthető itt:</p>
+        <p>
+          {{
+            lang.pick({
+              hu: 'Egyesületünk aktuális alapszabályát 2019.05.04-én fogadtuk el, mely letöthető itt:',
+              de: 'Die aktuelle Satzung unseres Vereins wurde am 04.05.2019 verabschiedet und kann hier heruntergeladen werden:',
+              en: 'Our association’s current statutes were adopted on May 4, 2019, and can be downloaded here:'
+            })
+          }}
+        </p>
         <a class="btn btn-svve mt-3 ms-md-5" [href]="statutesPdf" download>
-          <i class="bi bi-file-earmark-pdf me-2"></i>Egyesületünk alapszabályzatának letöltése
+          <i class="bi bi-file-earmark-pdf me-2"></i>
+          {{
+            lang.pick({
+              hu: 'Egyesületünk alapszabályzatának letöltése',
+              de: 'Satzung unseres Vereins herunterladen',
+              en: 'Download our association statutes'
+            })
+          }}
         </a>
       </div>
       <div class="col-md-6">

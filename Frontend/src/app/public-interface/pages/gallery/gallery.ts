@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { GALLERY_ALBUMS, albumCoverPath } from '../../data/gallery';
 import { ImageSlot } from '../../shared/image-slot/image-slot';
 import { PageTitle } from '../../shared/page-title/page-title';
+import { LanguageService } from '../../../core/language.service';
 
 @Component({
   selector: 'app-gallery',
   imports: [RouterLink, ImageSlot, PageTitle],
   template: `
     <div class="container container-svve page">
-      <app-page-title text="Galéria" />
+      <app-page-title [text]="lang.pick({ hu: 'Galéria', de: 'Galerie', en: 'Gallery' })" />
       <div class="row g-4">
         @for (album of albums; track album.slug) {
           <div class="col-sm-6 col-lg-4">
@@ -17,7 +18,10 @@ import { PageTitle } from '../../shared/page-title/page-title';
               <app-image-slot [src]="coverPath(album)" [alt]="album.title" ratio="3 / 2" [fit]="true" [showPath]="false" />
               <div class="card-body">
                 <h3 class="album-title">{{ album.title }}</h3>
-                <span class="text-muted small">{{ album.photoCount }} Fénykép</span>
+                <span class="text-muted small">
+                  {{ album.photoCount }}
+                  {{ lang.pick({ hu: 'Fénykép', de: 'Fotos', en: 'Photos' }) }}
+                </span>
               </div>
             </a>
           </div>
@@ -33,6 +37,7 @@ import { PageTitle } from '../../shared/page-title/page-title';
   `,
 })
 export class Gallery {
+  readonly lang = inject(LanguageService);
   readonly albums = GALLERY_ALBUMS;
   readonly coverPath = albumCoverPath;
 }

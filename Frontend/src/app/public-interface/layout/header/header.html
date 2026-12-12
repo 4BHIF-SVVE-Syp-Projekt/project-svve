@@ -1,7 +1,7 @@
 <header class="site-header">
   <nav class="navbar navbar-expand-lg">
     <div class="container header-container">
-      <a class="navbar-brand" routerLink="/" aria-label="SVVE – Kezdőlap">
+      <a class="navbar-brand" routerLink="/" [attr.aria-label]="lang.pick({ hu: 'SVVE – Kezdőlap', de: 'SVVE – Startseite', en: 'SVVE – Home' })">
         <app-image-slot class="logo" src="images/logo.png" alt="SVVE" ratio="100 / 91" [showPath]="false" />
       </a>
 
@@ -11,18 +11,18 @@
       </button>
 
       <div class="collapse navbar-collapse justify-content-end" id="main-menu" [class.show]="menuOpen()">
-        <ul class="navbar-nav">
-          @for (item of items; track item.label) {
+        <ul class="navbar-nav align-items-lg-center">
+          @for (item of items; track item.label.hu) {
             @if (item.children) {
               <li class="nav-item dropdown">
                 <button class="nav-link dropdown-toggle" type="button" (click)="toggleDropdown(item)"
                         [attr.aria-expanded]="isDropdownOpen(item)">
-                  {{ item.label }}
+                  {{ lang.pick(item.label) }}
                 </button>
                 <ul class="dropdown-menu" [class.show]="isDropdownOpen(item)">
-                  @for (child of item.children; track child.label) {
+                  @for (child of item.children; track child.path) {
                     <li>
-                      <a class="dropdown-item" [routerLink]="child.path" routerLinkActive="active">{{ child.label }}</a>
+                      <a class="dropdown-item" [routerLink]="child.path" routerLinkActive="active">{{ lang.pick(child.label) }}</a>
                     </li>
                   }
                 </ul>
@@ -30,10 +30,54 @@
             } @else {
               <li class="nav-item">
                 <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"
-                   [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+                   [routerLinkActiveOptions]="{ exact: true }">{{ lang.pick(item.label) }}</a>
               </li>
             }
           }
+
+          <li class="nav-item">
+            @if (auth.isLoggedIn()) {
+              <a class="nav-link" routerLink="/admin" routerLinkActive="active">Admin</a>
+            } @else {
+              <button type="button" class="nav-link" (click)="openLogin()">
+                {{ lang.pick({ hu: 'Bejelentkezés', de: 'Anmelden', en: 'Login' }) }}
+              </button>
+            }
+          </li>
+
+          @if (auth.isLoggedIn()) {
+            <li class="nav-item">
+              <button type="button" class="nav-link" (click)="logout()">
+                {{ lang.pick({ hu: 'Kijelentkezés', de: 'Abmelden', en: 'Logout' }) }}
+              </button>
+            </li>
+          }
+
+          <li class="nav-item dropdown">
+            <button
+              class="nav-link dropdown-toggle"
+              type="button"
+              (click)="toggleLangDropdown()"
+              [attr.aria-expanded]="isLangDropdownOpen()"
+              aria-label="Language"
+            >
+              {{ lang.lang().toUpperCase() }}
+            </button>
+            <ul class="dropdown-menu" [class.show]="isLangDropdownOpen()">
+              @for (l of lang.languages; track l.code) {
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item"
+                    [class.active]="lang.lang() === l.code"
+                    (click)="selectLang(l.code)"
+                  >
+                    {{ l.label }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </li>
         </ul>
       </div>
     </div>

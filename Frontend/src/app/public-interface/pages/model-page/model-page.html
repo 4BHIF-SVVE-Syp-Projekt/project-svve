@@ -1,24 +1,24 @@
 @if (model(); as model) {
   <div class="container container-svve page">
-    <app-page-title [text]="model.heading" />
+    <app-page-title [text]="lang.pick(model.heading)" />
 
     <div class="row align-items-center g-4 mb-4">
       <div [class]="model.image ? 'col-md-6' : 'col-12'">
         @for (paragraph of model.lead; track $index) {
-          <p class="lead-bold lead-justify">{{ paragraph }}</p>
+          <p class="lead-bold lead-justify">{{ lang.pick(paragraph) }}</p>
         }
       </div>
       @if (model.image; as image) {
         <div class="col-md-6 d-flex justify-content-center">
           <app-image-slot class="model-image" [class.landscape]="image.ratio !== '3 / 4'"
-                          [src]="image.src" [alt]="image.alt" [ratio]="image.ratio" />
+                          [src]="image.src" [alt]="lang.pick(image.alt)" [ratio]="image.ratio" />
         </div>
       }
     </div>
 
     <div class="body-text text-center">
       @for (paragraph of model.body; track $index) {
-        <p>{{ paragraph }}</p>
+        <p>{{ lang.pick(paragraph) }}</p>
       }
     </div>
 

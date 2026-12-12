@@ -5,6 +5,7 @@ import { albumPhotoPath, findAlbum, PHOTOS_PER_PAGE } from '../../data/gallery';
 import { ImageSlot } from '../../shared/image-slot/image-slot';
 import { PageTitle } from '../../shared/page-title/page-title';
 import { NotFound } from '../not-found/not-found';
+import { LanguageService } from '../../../core/language.service';
 
 @Component({
   selector: 'app-gallery-album',
@@ -13,6 +14,7 @@ import { NotFound } from '../not-found/not-found';
   styleUrl: './gallery-album.scss',
 })
 export class GalleryAlbum {
+  readonly lang = inject(LanguageService);
   readonly album = input.required<string>();
   readonly data = computed(() => findAlbum(this.album()));
   readonly page = signal(1);

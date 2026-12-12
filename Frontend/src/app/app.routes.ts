@@ -6,6 +6,8 @@ import { TechnicalDetails } from './public-interface/pages/technical-details/tec
 import { Gallery } from './public-interface/pages/gallery/gallery';
 import { GalleryAlbum } from './public-interface/pages/gallery-album/gallery-album';
 import { NotFound } from './public-interface/pages/not-found/not-found';
+import { AdminPage } from './admin-interface/admin-page/admin-page';
+import { authGuard } from './core/auth.guard';
 
 const siteTitle = 'SVVE';
 
@@ -15,6 +17,7 @@ export const routes: Routes = [
   { path: 'moduljaink-muszaki-jellemzoi', component: TechnicalDetails, title: `Moduljaink műszaki jellemzői – ${siteTitle}` },
   { path: 'galeria', component: Gallery, title: `Galéria – ${siteTitle}` },
   { path: 'galeria/:album', component: GalleryAlbum, title: `Galéria – ${siteTitle}` },
+  { path: 'admin', component: AdminPage, canActivate: [authGuard], title: `Admin – ${siteTitle}` },
   { path: ':slug', component: ModelPage },
   { path: '**', component: NotFound, title: `Nem található – ${siteTitle}` },
 ];

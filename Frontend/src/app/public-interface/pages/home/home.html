@@ -1,33 +1,53 @@
 <section class="hero">
   <div class="hero-overlay"></div>
   <div class="container container-svve position-relative">
-    <h1 class="hero-title">Soproni Vasútbarátok és Vasútmodellezők Egyesülete</h1>
+    <h1 class="hero-title">
+      {{
+        lang.pick({
+          hu: 'Soproni Vasútbarátok és Vasútmodellezők Egyesülete',
+          de: 'Verein der Eisenbahnfreunde und Modelleisenbahner Sopron',
+          en: 'Sopron Railway Friends and Modelers Association'
+        })
+      }}
+    </h1>
   </div>
 </section>
 
 <section class="intro">
   <div class="container container-svve">
     <p class="lead-quote text-center mb-0">
-      A vasútmodellezés olyan tevékenység, amelyet saját örömünkre, szórakozásként folytatunk. Célja a vasúti üzem
-      egészének, vagy valamely részletének a modellezése, saját mércénk szerinti tökéletességgel és kompromisszumokkal,
-      vagy modellező szervezetek által összeállított szabványok, ajánlások alapján.
+      {{
+        lang.pick({
+          hu: 'A vasútmodellezés olyan tevékenység, amelyet saját örömünkre, szórakozásként folytatunk. Célja a vasúti üzem egészének, vagy valamely részletének a modellezése, saját mércénk szerinti tökéletességgel és kompromisszumokkal, vagy modellező szervezetek által összeállított szabványok, ajánlások alapján.',
+          de: 'Modelleisenbahnbau ist eine Tätigkeit, die wir zu unserer eigenen Freude und Unterhaltung ausüben. Ihr Ziel ist die Nachbildung des gesamten Eisenbahnbetriebs oder eines Teils davon, mit Perfektion und Kompromissen nach unseren eigenen Maßstäben oder auf Grundlage von Standards und Empfehlungen von Modellbauorganisationen.',
+          en: 'Model railroading is an activity we pursue for our own joy and entertainment. Its goal is to model the whole or a part of railway operations, with perfection and compromises according to our own standards, or based on standards and recommendations compiled by modeling organizations.'
+        })
+      }}
     </p>
   </div>
 </section>
 
 <section class="news">
   <div class="container container-svve">
-    <app-page-title text="Hírek" [centered]="true" />
+    <app-page-title [text]="lang.pick({ hu: 'Hírek', de: 'Nachrichten', en: 'News' })" [centered]="true" />
 
     <div class="row justify-content-center g-5">
       <div class="col-12 col-md-8 col-lg-7">
         <app-image-slot src="images/startpage/news-poster.jpg"
-                        alt="XVI. Vasútmodell kiállítás – 2025. január 10-12., Sopron, Liszt Ferenc Kulturális és Konferencia Központ"
+                        [alt]="lang.pick({
+                          hu: 'XVI. Vasútmodell kiállítás – 2025. január 10-12., Sopron, Liszt Ferenc Kulturális és Konferencia Központ',
+                          de: 'XVI. Modelleisenbahn-Ausstellung – 10.–12. Januar 2025, Sopron, Liszt-Ferenc-Kultur- und Konferenzzentrum',
+                          en: 'XVI. Model Railway Exhibition – January 10–12, 2025, Sopron, Liszt Ferenc Cultural and Conference Center'
+                        })"
                         ratio="725 / 1024" />
       </div>
       <div class="col-12 col-lg-10 col-xl-9">
         <app-image-slot class="support-banner" src="images/startpage/szja-1-szazalek.png"
-                        alt="Kérjük, támogasson minket SZJA 1%-val! Adószámunk: 18981867-1-08"
+                        [alt]="lang.pick({
+                          hu: 'Kérjük, támogasson minket SZJA 1%-val! Adószámunk: 18981867-1-08',
+                          de: 'Bitte unterstützen Sie uns mit 1 % Ihrer Einkommensteuer! Steuernummer: 18981867-1-08',
+                          en: 'Please support us with 1% of your income tax! Tax ID: 18981867-1-08'
+                        })"
                         ratio="809 / 542" />
       </div>
     </div>
