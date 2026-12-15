@@ -4,6 +4,7 @@ export interface NavItem {
   label: LocalizedText;
   path?: string;
   children?: NavItem[];
+  dividerBefore?: boolean;
 }
 
 export const NAVIGATION: NavItem[] = [
@@ -19,7 +20,7 @@ export const NAVIGATION: NavItem[] = [
       { label: { hu: 'Sopron állomás felvételi épülete', de: 'Aufnahmsgebäude Bahnhof Sopron', en: 'Sopron Station Building' }, path: '/sopron-allomas-felveteli-epulete' },
       { label: { hu: 'Soproni deltavágány', de: 'Gleisdreieck Sopron', en: 'Sopron Wye Track' }, path: '/soproni-deltavagany' },
       { label: { hu: 'Sopron, Várkerület', de: 'Sopron, Várkerület', en: 'Sopron, Várkerület' }, path: '/varkerulet' },
-      { label: { hu: 'Moduljaink műszaki jellemzői', de: 'Technische Daten unserer Module', en: 'Technical Details of Our Modules' }, path: '/moduljaink-muszaki-jellemzoi' },
+      { label: { hu: 'Moduljaink műszaki jellemzői', de: 'Technische Daten unserer Module', en: 'Technical Details of Our Modules' }, path: '/moduljaink-muszaki-jellemzoi', dividerBefore: true },
     ],
   },
   { label: { hu: 'Galéria', de: 'Galerie', en: 'Gallery' }, path: '/galeria' },

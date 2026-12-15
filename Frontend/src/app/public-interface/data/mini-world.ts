@@ -1,22 +1,22 @@
 import { LocalizedText } from '../../core/language.service';
 
-export interface ModelImage {
+export interface MiniWorldImage {
   src: string;
   alt: LocalizedText;
   ratio: string;
 }
 
-export interface ModelEntry {
+export interface MiniWorldEntry {
   slug: string;
   pageTitle: LocalizedText;
   heading: LocalizedText;
   lead: LocalizedText[];
-  image?: ModelImage;
+  image?: MiniWorldImage;
   body: LocalizedText[];
   views?: number;
 }
 
-export const MODELS: ModelEntry[] = [
+export const MINI_WORLD_PAGES: MiniWorldEntry[] = [
   {
     slug: 'cseszneki-varrom',
     pageTitle: { hu: 'Cseszneki várrom', de: 'Burgruine Csesznek', en: 'Csesznek Castle Ruins' },
@@ -234,6 +234,6 @@ export const MODELS: ModelEntry[] = [
   },
 ];
 
-export function findModel(slug: string): ModelEntry | undefined {
-  return MODELS.find(model => model.slug === slug);
+export function findMiniWorldPage(slug: string): MiniWorldEntry | undefined {
+  return MINI_WORLD_PAGES.find(entry => entry.slug === slug);
 }

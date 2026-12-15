@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './public-interface/pages/home/home';
 import { AboutUs } from './public-interface/pages/about-us/about-us';
-import { ModelPage } from './public-interface/pages/model-page/model-page';
+import { MiniWorldPage } from './public-interface/pages/mini-world-page/mini-world-page';
 import { TechnicalDetails } from './public-interface/pages/technical-details/technical-details';
 import { Gallery } from './public-interface/pages/gallery/gallery';
 import { GalleryAlbum } from './public-interface/pages/gallery-album/gallery-album';
@@ -18,6 +18,6 @@ export const routes: Routes = [
   { path: 'galeria', component: Gallery, title: `Galéria – ${siteTitle}` },
   { path: 'galeria/:album', component: GalleryAlbum, title: `Galéria – ${siteTitle}` },
   { path: 'admin', component: AdminPage, canActivate: [authGuard], title: `Admin – ${siteTitle}` },
-  { path: ':slug', component: ModelPage },
+  { path: ':slug', component: MiniWorldPage },
   { path: '**', component: NotFound, title: `Nem található – ${siteTitle}` },
 ];

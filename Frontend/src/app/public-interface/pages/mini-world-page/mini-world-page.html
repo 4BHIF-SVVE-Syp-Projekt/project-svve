@@ -1,14 +1,14 @@
-@if (model(); as model) {
+@if (entry(); as item) {
   <div class="container container-svve page">
-    <app-page-title [text]="lang.pick(model.heading)" />
+    <app-page-title [text]="lang.pick(item.heading)" />
 
     <div class="row align-items-center g-4 mb-4">
-      <div [class]="model.image ? 'col-md-6' : 'col-12'">
-        @for (paragraph of model.lead; track $index) {
+      <div [class]="item.image ? 'col-md-6' : 'col-12'">
+        @for (paragraph of item.lead; track $index) {
           <p class="lead-bold lead-justify">{{ lang.pick(paragraph) }}</p>
         }
       </div>
-      @if (model.image; as image) {
+      @if (item.image; as image) {
         <div class="col-md-6 d-flex justify-content-center">
           <app-image-slot class="model-image" [class.landscape]="image.ratio !== '3 / 4'"
                           [src]="image.src" [alt]="lang.pick(image.alt)" [ratio]="image.ratio" />
@@ -17,7 +17,7 @@
     </div>
 
     <div class="body-text text-center">
-      @for (paragraph of model.body; track $index) {
+      @for (paragraph of item.body; track $index) {
         <p>{{ lang.pick(paragraph) }}</p>
       }
     </div>
