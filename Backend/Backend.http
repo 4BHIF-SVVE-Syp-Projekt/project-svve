@@ -41,3 +41,41 @@ GET {{Backend_HostAddress}}/api/admin/users
 Authorization: Bearer {{loginMitglied.response.body.$.token}}
 
 ###
+
+# @name neuerBenutzer
+POST {{Backend_HostAddress}}/api/admin/users
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "benutzername": "lukas",
+  "vorname": "Lukas",
+  "nachname": "Huber",
+  "email": "lukas@test.at",
+  "passwort": "lokfuehrer1",
+  "lokAdresseVon": 200,
+  "lokAdresseBis": 299
+}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.benutzerID}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+PATCH {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.benutzerID}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "email": "lukas.huber@test.at",
+  "passwort": "neuesPasswort9"
+}
+
+###
+
+DELETE {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.benutzerID}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###

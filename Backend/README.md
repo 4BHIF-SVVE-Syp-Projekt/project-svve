@@ -60,7 +60,29 @@ POST /api/auth/login
 Das `token` aus der Antwort bei allen weiteren Anfragen mitschicken:
 `Authorization: Bearer <token>`. Im Token stehen `sub` (BenutzerID), `name` und `role`.
 
-Ohne Token → `401`, falsche Rolle → `403`. Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
+Ohne Token → `401`, falsche Rolle → `403`.
+
+## Benutzerverwaltung (nur Admin)
+
+| Methode | Pfad | Antwort |
+|---|---|---|
+| `GET` | `/api/admin/users` | alle Benutzer |
+| `GET` | `/api/admin/users/{id}` | ein Benutzer, sonst `404` |
+| `POST` | `/api/admin/users` | `201` + neuer Benutzer |
+| `PATCH` | `/api/admin/users/{id}` | `200` + geänderter Benutzer |
+| `DELETE` | `/api/admin/users/{id}` | `204` |
+
+**Anlegen** – Pflicht: `benutzername`, `vorname`, `nachname`, `email`, `passwort` (mind. 8 Zeichen).
+Optional: `rolle` (`Mitglied`/`Admin`, Standard Mitglied), `sprache` (`de`/`en`/`hu`, Standard de),
+`beitrittsdatum` (Standard heute, nicht in der Zukunft), `zuegeOeffentlich`, `lokAdresseVon` + `lokAdresseBis`.
+
+**Ändern** – nur die Felder schicken, die sich ändern sollen. `lokAdressenEntfernen: true` löscht den LOK-Bereich.
+`beitrittsdatum` mitschicken → `422`, das Beitrittsdatum ist nach dem Anlegen fix.
+
+**Fehler**
+- `400` ungültige Eingaben, mit Feldname (z. B. `"email": ["Keine gültige E-Mail-Adresse."]`)
+- `409` Benutzername oder E-Mail schon vergeben (Groß-/Kleinschreibung egal), LOK-Bereich überschneidet sich mit einem anderen Benutzer, eigenes Konto löschen, sich selbst die Admin-Rolle entziehen, letzten Admin entfernen
+- `404` Benutzer gibt es nicht Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
 
 Der Token-Schlüssel für die Entwicklung steht in `appsettings.Development.json` (`Jwt:Key`).
 Das Frontend unter `http://localhost:4200` ist per CORS freigegeben.
