@@ -4,3 +4,40 @@ GET {{Backend_HostAddress}}/api/health
 Accept: application/json
 
 ###
+
+# @name loginAdmin
+POST {{Backend_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "benutzername": "admin",
+  "passwort": "admin"
+}
+
+###
+
+# @name loginMitglied
+POST {{Backend_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "benutzername": "mitglied",
+  "passwort": "mitglied"
+}
+
+###
+
+GET {{Backend_HostAddress}}/api/users/me
+Authorization: Bearer {{loginMitglied.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/users
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/users
+Authorization: Bearer {{loginMitglied.response.body.$.token}}
+
+###

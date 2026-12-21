@@ -43,3 +43,32 @@ Lokale DB kaputt? `dotnet ef database drop` und danach `dotnet run`.
 | mitglied     | `mitglied` | Mitglied | 100–199      |
 
 Passwörter werden nur als Hash gespeichert (ASP.NET Core `PasswordHasher`).
+
+## Login und Berechtigungen
+
+| Endpunkt | Wer darf |
+|---|---|
+| `POST /api/auth/login` | alle – liefert ein JWT-Token |
+| `GET /api/users/me` | jeder angemeldete Benutzer, nur die **eigenen** Daten |
+| `/api/admin/...` | nur Rolle `Admin` (sonst 403) |
+
+Login mit Benutzername **oder** E-Mail:
+```json
+POST /api/auth/login
+{ "benutzername": "admin", "passwort": "admin" }
+```
+Das `token` aus der Antwort bei allen weiteren Anfragen mitschicken:
+`Authorization: Bearer <token>`. Im Token stehen `sub` (BenutzerID), `name` und `role`.
+
+Ohne Token → `401`, falsche Rolle → `403`. Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
+
+Der Token-Schlüssel für die Entwicklung steht in `appsettings.Development.json` (`Jwt:Key`).
+Das Frontend unter `http://localhost:4200` ist per CORS freigegeben.
+
+## Tests
+
+Im Ordner `project-svve`:
+```powershell
+dotnet test
+```
+Die Tests laufen mit einer In-Memory-Datenbank, brauchen also keinen SQL Server.
