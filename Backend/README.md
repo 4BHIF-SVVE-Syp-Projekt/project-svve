@@ -43,6 +43,7 @@ Lokale DB kaputt? `dotnet ef database drop` und danach `dotnet run`.
 | mitglied     | `mitglied` | Mitglied | 100–199      |
 
 Passwörter werden nur als Hash gespeichert (ASP.NET Core `PasswordHasher`).
+`mitglied` hat die Beiträge für 09–11/2025 bezahlt, alles danach ist offen.
 
 ## Login und Berechtigungen
 
@@ -99,7 +100,34 @@ Optional `start`, `ende`, `schritt`, z. B. `?start=100&ende=1000&schritt=50` (h�
 - `{ "groesse": 20 }` → nächster freier Block mit 20 Adressen
 - `{ "von": 1234, "bis": 1250 }` → genau dieser Bereich
 
-Ein vorhandener Bereich des Benutzers wird ersetzt. Fehler: `400` ungültige Grenzen, `409` Überschneidung oder kein freier Block mehr, `404` Benutzer gibt es nicht. Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
+Ein vorhandener Bereich des Benutzers wird ersetzt. Fehler: `400` ungültige Grenzen, `409` Überschneidung oder kein freier Block mehr, `404` Benutzer gibt es nicht.
+
+## Monatsstatus (Mitgliedsbeiträge)
+
+In der Tabelle `Beitrag` steht pro Benutzer und Monat nur, **wann** bezahlt wurde (`BezahltAm`).
+Die Farbe wird daraus berechnet:
+
+| Status | Wann |
+|---|---|
+| `grau` | Monat liegt vor dem Monat des Beitrittsdatums |
+| `gruen` | bezahlt (auch im Voraus) |
+| `rot` | nicht bezahlt, vom Beitrittsmonat bis einschließlich aktuellem Monat |
+| `weiss` | nicht bezahlt und in der Zukunft |
+
+| Methode | Pfad | Wer |
+|---|---|---|
+| `GET` | `/api/users/me/monatsstatus?jahr=2025` | angemeldeter Benutzer, eigener Status |
+| `GET` | `/api/users/me` | enthält `kalenderstatus` für das aktuelle Jahr |
+| `GET` | `/api/admin/monatsstatus?jahr=2025` | Admin, alle Benutzer |
+| `GET` | `/api/admin/users/{id}/monatsstatus?jahr=2025` | Admin, ein Benutzer |
+| `PATCH` | `/api/admin/users/{id}/monatsstatus/{jahr}/{monat}` | Admin, Zahlung setzen |
+
+Ohne `jahr` wird das aktuelle Jahr genommen. Antwort: `jahr`, `anzahlOffen` (rote Monate) und 12 `monate` mit `status` und `bezahltAm`.
+
+Zahlung setzen: `{ "bezahlt": true }` (Datum = heute) oder `{ "bezahlt": true, "bezahltAm": "2025-12-04" }`,
+zurücknehmen mit `{ "bezahlt": false }`. Monat vor dem Beitritt → `422`, ungültiger Monat/Jahr/Datum → `400`.
+
+Wird ein Benutzer gelöscht, werden seine Beiträge mitgelöscht. Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
 
 Der Token-Schlüssel für die Entwicklung steht in `appsettings.Development.json` (`Jwt:Key`).
 Das Frontend unter `http://localhost:4200` ist per CORS freigegeben.

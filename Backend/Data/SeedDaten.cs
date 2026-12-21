@@ -35,4 +35,11 @@ public static class SeedDaten
             LokAdresseBis = 199
         }
     ];
+
+    public static readonly Beitrag[] Beitraege =
+    [
+        new() { BeitragID = 1, BenutzerID = 2, Jahr = 2025, Monat = 9, BezahltAm = new DateOnly(2025, 9, 3) },
+        new() { BeitragID = 2, BenutzerID = 2, Jahr = 2025, Monat = 10, BezahltAm = new DateOnly(2025, 10, 2) },
+        new() { BeitragID = 3, BenutzerID = 2, Jahr = 2025, Monat = 11, BezahltAm = new DateOnly(2025, 11, 5) }
+    ];
 }

@@ -15,4 +15,5 @@ public class Benutzer
     public bool ZuegeOeffentlich { get; set; }
     public int? LokAdresseVon { get; set; }
     public int? LokAdresseBis { get; set; }
+    public List<Beitrag> Beitraege { get; set; } = [];
 }

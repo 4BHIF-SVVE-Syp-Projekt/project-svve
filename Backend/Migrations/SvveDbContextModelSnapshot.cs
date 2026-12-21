@@ -22,6 +22,63 @@ namespace Backend.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Backend.Models.Beitrag", b =>
+                {
+                    b.Property<int>("BeitragID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BeitragID"));
+
+                    b.Property<int>("BenutzerID")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("BezahltAm")
+                        .HasColumnType("date");
+
+                    b.Property<short>("Jahr")
+                        .HasColumnType("smallint");
+
+                    b.Property<byte>("Monat")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("BeitragID");
+
+                    b.HasIndex("BenutzerID", "Jahr", "Monat")
+                        .IsUnique();
+
+                    b.ToTable("Beitrag", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Beitrag_Monat", "[Monat] between 1 and 12");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            BeitragID = 1,
+                            BenutzerID = 2,
+                            BezahltAm = new DateOnly(2025, 9, 3),
+                            Jahr = (short)2025,
+                            Monat = (byte)9
+                        },
+                        new
+                        {
+                            BeitragID = 2,
+                            BenutzerID = 2,
+                            BezahltAm = new DateOnly(2025, 10, 2),
+                            Jahr = (short)2025,
+                            Monat = (byte)10
+                        },
+                        new
+                        {
+                            BeitragID = 3,
+                            BenutzerID = 2,
+                            BezahltAm = new DateOnly(2025, 11, 5),
+                            Jahr = (short)2025,
+                            Monat = (byte)11
+                        });
+                });
+
             modelBuilder.Entity("Backend.Models.Benutzer", b =>
                 {
                     b.Property<int>("BenutzerID")
@@ -139,6 +196,22 @@ namespace Backend.Migrations
                             Vorname = "Test",
                             ZuegeOeffentlich = false
                         });
+                });
+
+            modelBuilder.Entity("Backend.Models.Beitrag", b =>
+                {
+                    b.HasOne("Backend.Models.Benutzer", "Benutzer")
+                        .WithMany("Beitraege")
+                        .HasForeignKey("BenutzerID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Benutzer");
+                });
+
+            modelBuilder.Entity("Backend.Models.Benutzer", b =>
+                {
+                    b.Navigation("Beitraege");
                 });
 #pragma warning restore 612, 618
         }

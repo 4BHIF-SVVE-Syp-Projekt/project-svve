@@ -113,3 +113,38 @@ Content-Type: application/json
 }
 
 ###
+
+GET {{Backend_HostAddress}}/api/users/me/monatsstatus?jahr=2025
+Authorization: Bearer {{loginMitglied.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/monatsstatus?jahr=2025
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/users/2/monatsstatus?jahr=2025
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+PATCH {{Backend_HostAddress}}/api/admin/users/2/monatsstatus/2025/12
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "bezahlt": true
+}
+
+###
+
+PATCH {{Backend_HostAddress}}/api/admin/users/2/monatsstatus/2025/12
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "bezahlt": false
+}
+
+###

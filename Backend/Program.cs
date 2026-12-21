@@ -18,6 +18,7 @@ builder.Services.AddDbContext<SvveDbContext>(options =>
             "Connection String 'SvveDb' fehlt. Backend/.env nach dem Muster von Backend/.env.example anlegen.")));
 builder.Services.AddSvveAuth(builder.Configuration);
 builder.Services.AddScoped<LokAdressService>();
+builder.Services.AddScoped<MonatsstatusService>();
 builder.Services.AddCors(cors => cors.AddPolicy(FrontendCors, richtlinie => richtlinie
     .WithOrigins(builder.Configuration.GetSection("Cors:Frontend").Get<string[]>() ?? ["http://localhost:4200"])
     .AllowAnyHeader()
@@ -48,6 +49,7 @@ app.MapAuthEndpoints();
 app.MapBenutzerEndpoints();
 app.MapAdminEndpoints();
 app.MapLokAdressEndpoints();
+app.MapMonatsstatusEndpoints();
 
 app.Run();
 

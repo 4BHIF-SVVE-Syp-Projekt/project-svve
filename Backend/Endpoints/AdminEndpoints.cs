@@ -179,7 +179,7 @@ public static class AdminEndpoints
 
     private static async Task<IResult> BenutzerLoeschen(int id, ClaimsPrincipal angemeldet, SvveDbContext db)
     {
-        var benutzer = await db.Benutzer.FindAsync(id);
+        var benutzer = await db.Benutzer.Include(b => b.Beitraege).SingleOrDefaultAsync(b => b.BenutzerID == id);
         if (benutzer is null)
         {
             return BenutzerNichtGefunden(id);
