@@ -1,6 +1,7 @@
 using Backend.Auth;
 using Backend.Data;
 using Backend.Endpoints;
+using Backend.Services;
 using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<SvveDbContext>(options =>
         ?? throw new InvalidOperationException(
             "Connection String 'SvveDb' fehlt. Backend/.env nach dem Muster von Backend/.env.example anlegen.")));
 builder.Services.AddSvveAuth(builder.Configuration);
+builder.Services.AddScoped<LokAdressService>();
 builder.Services.AddCors(cors => cors.AddPolicy(FrontendCors, richtlinie => richtlinie
     .WithOrigins(builder.Configuration.GetSection("Cors:Frontend").Get<string[]>() ?? ["http://localhost:4200"])
     .AllowAnyHeader()
@@ -45,6 +47,7 @@ app.MapGet("/api/health", async (SvveDbContext db) => Results.Ok(new
 app.MapAuthEndpoints();
 app.MapBenutzerEndpoints();
 app.MapAdminEndpoints();
+app.MapLokAdressEndpoints();
 
 app.Run();
 

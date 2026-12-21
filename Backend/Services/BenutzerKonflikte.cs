@@ -1,4 +1,5 @@
 using Backend.Data;
+using Backend.Dtos;
 using Backend.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,21 +37,18 @@ public static class BenutzerKonflikte
 
         if (lokVon is not null && lokBis is not null)
         {
-            var ueberschneidung = await andere
-                .Where(b => b.LokAdresseVon != null && b.LokAdresseBis != null
-                            && b.LokAdresseVon <= lokBis && lokVon <= b.LokAdresseBis)
-                .Select(b => new { b.Benutzername, b.LokAdresseVon, b.LokAdresseBis })
-                .FirstOrDefaultAsync();
-
+            var ueberschneidung = await new LokAdressService(db).SucheUeberschneidung(lokVon.Value, lokBis.Value, eigeneId);
             if (ueberschneidung is not null)
             {
-                return $"LOK-Adressen {lokVon}–{lokBis} überschneiden sich mit {ueberschneidung.Benutzername} " +
-                       $"({ueberschneidung.LokAdresseVon}–{ueberschneidung.LokAdresseBis}).";
+                return UeberschneidungsMeldung(lokVon.Value, lokBis.Value, ueberschneidung);
             }
         }
 
         return null;
     }
+
+    public static string UeberschneidungsMeldung(int von, int bis, LokBelegung belegung) =>
+        $"LOK-Adressen {von}–{bis} überschneiden sich mit {belegung.Benutzername} ({belegung.Von}–{belegung.Bis}).";
 
     public static async Task<bool> IstLetzterAdmin(SvveDbContext db, Benutzer benutzer) =>
         benutzer.Rolle == Rolle.Admin &&

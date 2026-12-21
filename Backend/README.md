@@ -82,7 +82,24 @@ Optional: `rolle` (`Mitglied`/`Admin`, Standard Mitglied), `sprache` (`de`/`en`/
 **Fehler**
 - `400` ungültige Eingaben, mit Feldname (z. B. `"email": ["Keine gültige E-Mail-Adresse."]`)
 - `409` Benutzername oder E-Mail schon vergeben (Groß-/Kleinschreibung egal), LOK-Bereich überschneidet sich mit einem anderen Benutzer, eigenes Konto löschen, sich selbst die Admin-Rolle entziehen, letzten Admin entfernen
-- `404` Benutzer gibt es nicht Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
+- `404` Benutzer gibt es nicht
+
+## LOK-Adressen (nur Admin)
+
+Jeder Benutzer kann einen eigenen Bereich an DCC-Adressen (1–9999) haben, Bereiche dürfen sich nicht überschneiden.
+
+**Übersicht** – `GET /api/admin/lok-adressen`
+Standard: Blöcke zu 100 Adressen (1–99, 100–199, …, 9900–9999), jeweils mit `frei` und `belegtDurch`.
+Optional `start`, `ende`, `schritt`, z. B. `?start=100&ende=1000&schritt=50` (höchstens 1000 Blöcke).
+
+**Vorschlag** – `GET /api/admin/lok-adressen/naechster-freier?groesse=100` → erster komplett freier Block.
+
+**Vergeben** – `POST /api/admin/users/{id}/lok-adressen`
+- `{}` → nächster freier 100er-Block
+- `{ "groesse": 20 }` → nächster freier Block mit 20 Adressen
+- `{ "von": 1234, "bis": 1250 }` → genau dieser Bereich
+
+Ein vorhandener Bereich des Benutzers wird ersetzt. Fehler: `400` ungültige Grenzen, `409` Überschneidung oder kein freier Block mehr, `404` Benutzer gibt es nicht. Beispiel-Requests: `Backend.http` (in VS Code mit der Erweiterung „REST Client“ oder in Rider/Visual Studio direkt ausführbar).
 
 Der Token-Schlüssel für die Entwicklung steht in `appsettings.Development.json` (`Jwt:Key`).
 Das Frontend unter `http://localhost:4200` ist per CORS freigegeben.

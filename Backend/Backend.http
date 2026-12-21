@@ -79,3 +79,37 @@ DELETE {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.b
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 ###
+
+GET {{Backend_HostAddress}}/api/admin/lok-adressen
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/lok-adressen?start=100&ende=1000&schritt=50
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+GET {{Backend_HostAddress}}/api/admin/lok-adressen/naechster-freier?groesse=100
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+
+POST {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.benutzerID}}/lok-adressen
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+###
+
+POST {{Backend_HostAddress}}/api/admin/users/{{neuerBenutzer.response.body.$.benutzerID}}/lok-adressen
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "von": 1234,
+  "bis": 1250
+}
+
+###
