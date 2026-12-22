@@ -1,0 +1,100 @@
+<section class="py-5">
+  <div class="container container-svve">
+    <app-page-title [text]="lang.pick({ hu: 'Felhasználók', de: 'Benutzer', en: 'Users' })" />
+
+    <form class="card card-body mb-4" (ngSubmit)="add()" novalidate>
+      @if (error) {
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+      }
+
+      <label for="user-name">{{ lang.pick({ hu: 'Név', de: 'Name', en: 'Name' }) }}</label>
+      <input id="user-name" name="name" class="form-control mb-3" [(ngModel)]="name" />
+
+      <label for="user-email">{{ lang.pick({ hu: 'E-mail', de: 'E-Mail', en: 'Email' }) }}</label>
+      <input id="user-email" name="email" type="email" class="form-control mb-3" [(ngModel)]="email" />
+
+      <label for="user-password">{{lang.pick({hu : 'Jelszó', de: 'Passwort', en:'Password' }) }}</label>
+      <div class="input-group mb-3">
+        @if (showPassword) {
+        <input id="user-password" name="password" type="text" class="form-control" [(ngModel)]="password" />
+        } @else {
+        <input id="user-password" name="password" type="password" class="form-control" [(ngModel)]="password" />
+        }
+        <button type="button" class="btn btn-outline-secondary" (click)="showPassword = !showPassword">
+          @if (showPassword) {
+          <i class="bi bi-eye-slash"></i>
+          } @else {
+          <i class="bi bi-eye"></i>
+          }
+        </button>
+      </div>
+
+      <label for="user-join-date">{{ lang.pick({ hu: 'Belépés dátuma', de: 'Beitrittsdatum', en: 'Join date' }) }}</label>
+      <input id="user-join-date" name="joinDate" type="date" class="form-control mb-3" [(ngModel)]="joinDate" />
+
+      <p class="mb-1">{{ lang.pick({ hu: 'Mozdonycímek', de: 'Lok-Adressen', en: 'Locomotive addresses' }) }}</p>
+      <div class="addresses mb-3">
+        @for (start of addresses; track start) {
+          @if (isTaken(start)) {
+            <button type="button" class="address taken" disabled>{{ range(start) }}</button>
+          } @else if (selectedAddresses.includes(start)) {
+            <button type="button" class="address selected" (click)="toggleAddress(start)">{{ range(start) }}</button>
+          } @else {
+            <button type="button" class="address free" (click)="toggleAddress(start)">{{ range(start) }}</button>
+          }
+        }
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">
+          {{ lang.pick({ hu: 'Új felhasználó', de: 'Benutzer anlegen', en: 'Add user' }) }}
+        </button>
+      </div>
+    </form>
+
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>{{ lang.pick({ hu: 'Név', de: 'Name', en: 'Name' }) }}</th>
+          <th>{{ lang.pick({ hu: 'E-mail', de: 'E-Mail', en: 'Email' }) }}</th>
+          <th>{{ lang.pick({ hu: 'Jelszó', de: 'Passwort', en: 'Password' }) }}</th>
+          <th>{{ lang.pick({ hu: 'Belépés dátuma', de: 'Beitrittsdatum', en: 'Join date' }) }}</th>
+          <th>{{ lang.pick({ hu: 'Mozdonycímek', de: 'Lok-Adressen', en: 'Locomotive addresses' }) }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of service.users(); track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+            @if (visibleId === user.id) {
+            {{ user.password }}
+            <button type="button" class="btn btn-sm btn-outline-secondary ms-2" (click)="visibleId = 0">
+            <i class="bi bi-eye-slash"></i>
+            </button>
+            } @else {
+            ••••••••
+            <button type="button" class="btn btn-sm btn-outline-secondary ms-2" (click)="visibleId = user.id">
+            <i class="bi bi-eye"></i>
+            </button>
+            }
+            </td>
+            <td>{{ user.joinDate }}</td>
+            <td>
+              @for (start of user.addresses; track start) {
+                <div>{{ range(start) }}</div>
+              }
+            </td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="service.delete(user.id)">
+                {{ lang.pick({ hu: 'Törlés', de: 'Löschen', en: 'Delete' }) }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
