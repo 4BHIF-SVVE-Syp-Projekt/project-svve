@@ -21,6 +21,9 @@
                 </button>
                 <ul class="dropdown-menu" [class.show]="isDropdownOpen(item)">
                   @for (child of item.children; track child.path) {
+                    @if (child.dividerBefore) {
+                      <li><hr class="dropdown-divider" /></li>
+                    }
                     <li>
                       <a class="dropdown-item" [routerLink]="child.path" routerLinkActive="active">{{ lang.pick(child.label) }}</a>
                     </li>
